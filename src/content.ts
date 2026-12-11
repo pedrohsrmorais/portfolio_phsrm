@@ -60,7 +60,7 @@ type Content = {
     education: { degree: string; school: string }[];
   };
   experience: { heading: string; intro: string; present: string; showMore: string; showLess: string; techLabel: string; roles: Role[] };
-  projects: { heading: string; intro: string; compound: string; of: string; elementsLabel: string; scrollHint: string; projects: Project[] };
+  projects: { heading: string; intro: string; compound: string; of: string; elementsLabel: string; scrollHint: string; dragHint: string; projects: Project[] };
   stack: {
     heading: string;
     intro: string;
@@ -274,7 +274,8 @@ const en: Content = {
     compound: "Compound",
     of: "of",
     elementsLabel: "Elements",
-    scrollHint: "Keep scrolling to run the next reaction",
+    scrollHint: "Scroll for the next reaction.",
+    dragHint: "Drag the molecule to spin it.",
     projects: [
       {
         id: "crm",
@@ -501,7 +502,8 @@ const pt: Content = {
     compound: "Composto",
     of: "de",
     elementsLabel: "Elementos",
-    scrollHint: "Continue rolando para a próxima reação",
+    scrollHint: "Role para a próxima reação.",
+    dragHint: "Arraste a molécula para girar.",
     projects: [
       {
         id: "crm",

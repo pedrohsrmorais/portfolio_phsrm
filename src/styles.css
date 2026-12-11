@@ -871,28 +871,32 @@ dd {
   position: sticky;
   top: calc(var(--nav-h) + 28px);
   height: calc(100vh - var(--nav-h) - 56px);
-  min-height: 520px;
-  max-height: 760px;
+  min-height: 540px;
+  max-height: 780px;
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding: 24px 28px 26px;
+  color: var(--on-dark);
   background:
-    radial-gradient(60% 50% at 50% 48%, color-mix(in srgb, var(--paper-raised) 100%, transparent), transparent 75%),
-    var(--paper-raised);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  box-shadow: 0 1px 0 #fff inset, 0 30px 60px -40px rgba(18, 32, 42, 0.35);
+    radial-gradient(70% 60% at 50% 46%, rgba(79, 124, 255, 0.16), transparent 70%),
+    radial-gradient(50% 40% at 85% 100%, rgba(255, 92, 168, 0.12), transparent 70%),
+    radial-gradient(40% 35% at 10% 0%, rgba(148, 102, 255, 0.14), transparent 70%),
+    var(--instrument);
+  border-radius: 18px;
+  box-shadow: 0 40px 80px -40px rgba(15, 27, 36, 0.65), 0 0 0 1px rgba(15, 27, 36, 0.9);
   overflow: hidden;
+  isolation: isolate;
 }
-.lab__stage::before {
+.lab__stage::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent 85%);
-  -webkit-mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent 85%);
   pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(4, 9, 14, 0.55));
+  z-index: 1;
+}
+.lab__stage > * {
+  z-index: 2;
 }
 .lab__top,
 .lab__bottom,
@@ -908,11 +912,11 @@ dd {
 .lab__count {
   font-size: 14px;
   font-stretch: 86%;
-  color: var(--graphite);
+  color: var(--on-dark-dim);
   font-variant-numeric: tabular-nums;
 }
 .lab__count strong {
-  color: var(--ink);
+  color: var(--on-dark);
   font-weight: 760;
 }
 .lab__pips {
@@ -925,23 +929,26 @@ dd {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--rule);
+  background: rgba(233, 240, 238, 0.18);
   cursor: pointer;
   transition: background-color 0.3s, width 0.3s;
 }
 .lab__pip[aria-selected="true"] {
   width: 44px;
-  background: var(--endpoint);
+  background: var(--endpoint-on-dark);
+  box-shadow: 0 0 12px rgba(255, 92, 168, 0.7);
 }
 .lab__flask {
   display: grid;
   place-items: center;
   min-height: 0;
 }
-.lab__flask .mol {
-  width: 100%;
-  height: 100%;
-  max-height: 520px;
+.lab__flask {
+  margin-inline: -28px;
+}
+.lab__flask .mc {
+  position: absolute;
+  inset: 0;
 }
 .lab__bottom {
   display: flex;
@@ -950,7 +957,7 @@ dd {
   justify-content: space-between;
   gap: 8px 24px;
   padding-top: 18px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid rgba(233, 240, 238, 0.14);
 }
 .lab__name {
   font-size: clamp(22px, 2vw, 28px);
@@ -969,11 +976,13 @@ dd {
 .lab__hint {
   position: absolute;
   left: 50%;
-  bottom: 6px;
+  bottom: 10px;
   transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
   font-size: 13px;
   font-stretch: 86%;
-  color: var(--graphite);
+  color: var(--on-dark-dim);
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -994,8 +1003,8 @@ dd {
     transform: translateY(3px) rotate(45deg);
   }
 }
-.lab__hint.is-done {
-  opacity: 0;
+.lab__hint.is-last::after {
+  display: none;
 }
 .formula {
   display: inline-flex;
@@ -1008,6 +1017,10 @@ dd {
 }
 .formula__el {
   color: color-mix(in srgb, var(--g) 82%, var(--ink));
+}
+.lab__stage .formula__el {
+  color: color-mix(in srgb, var(--g) 70%, #fff);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--g) 60%, transparent);
 }
 .lab__steps {
   display: grid;
@@ -1114,106 +1127,82 @@ dd {
   font-size: 17px;
 }
 .step__stage {
-  aspect-ratio: 520 / 400;
+  position: relative;
+  aspect-ratio: 1 / 0.86;
   margin-bottom: 20px;
-  background: var(--paper-raised);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
+  background:
+    radial-gradient(70% 60% at 50% 46%, rgba(79, 124, 255, 0.18), transparent 70%),
+    radial-gradient(50% 40% at 85% 100%, rgba(255, 92, 168, 0.12), transparent 70%),
+    var(--instrument);
+  border-radius: 16px;
   overflow: hidden;
 }
-.step__stage .mol {
+
+/* molecule canvas */
+.mc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mc:active {
+  cursor: grabbing;
+}
+.mc__canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
-
-/* molecule */
-.mol text {
-  font-family: var(--font);
-  text-anchor: middle;
-}
-.mol__bond {
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: bond-draw 0.55s cubic-bezier(0.6, 0, 0.2, 1) forwards;
-}
-@keyframes bond-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.atom {
-  transition: transform 0.85s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.4s;
-}
-.atom.is-leaving {
+.mc__tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 12px 7px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 560;
+  font-stretch: 90%;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(10, 18, 26, 0.82);
+  border: 1px solid color-mix(in srgb, var(--g) 70%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--g) 45%, transparent);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
   opacity: 0;
+  transition: opacity 0.18s;
 }
-.atom.is-leaving .atom__drop {
-  animation: atom-out 0.45s ease forwards;
+.mc__tip.is-on {
+  opacity: 1;
 }
-.atom__drop {
-  animation: atom-in 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+.mc__tip strong {
+  font-weight: 800;
+  margin-right: 4px;
+  color: color-mix(in srgb, var(--g) 60%, #fff);
 }
-@keyframes atom-in {
+
+/* step entrance */
+.step.is-active .step__title {
+  animation: title-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes title-in {
   from {
     opacity: 0;
-    transform: translateY(-220px) scale(0.4);
-  }
-  60% {
-    opacity: 1;
+    transform: translateY(18px);
+    filter: blur(6px);
   }
 }
-@keyframes atom-out {
-  to {
-    opacity: 0;
-    transform: scale(0.2);
-  }
+.step .chip {
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i, 0) * 70ms + 0.15s);
 }
-.atom__vib {
-  animation: vibrate 3.2s ease-in-out infinite;
-}
-@keyframes vibrate {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  33% {
-    transform: translate(1.5px, -3px);
-  }
-  66% {
-    transform: translate(-2px, 1.5px);
-  }
-}
-.atom__halo {
-  fill: color-mix(in srgb, var(--g) 12%, transparent);
-  stroke: color-mix(in srgb, var(--g) 30%, transparent);
-  stroke-width: 1;
-  stroke-dasharray: 3 5;
-}
-.atom__core {
-  fill: var(--paper-raised);
-  stroke: var(--g);
-  stroke-width: 3;
-}
-.atom__sym {
-  font-size: 30px;
-  font-weight: 780;
-  font-stretch: 108%;
-  fill: var(--ink);
-  letter-spacing: -0.02em;
-}
-.atom__num {
-  font-size: 11px;
-  font-weight: 620;
-  font-stretch: 82%;
-  fill: var(--graphite);
-}
-.mol--compact .atom__drop {
-  animation-duration: 0.9s;
+.lab__steps .step:not(.is-active) .chip {
+  opacity: 0.4;
+  transform: translateY(8px) scale(0.94);
 }
 
 /* ───────── Stack / periodic table ───────── */
@@ -1919,8 +1908,3 @@ dd {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mol__bond {
-    stroke-dashoffset: 0;
-  }
-}

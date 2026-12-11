@@ -3,7 +3,7 @@ import { useLang } from "../i18n";
 import { MOLECULES } from "../molecules";
 import { useInViewOnce, useMediaQuery } from "../hooks";
 import type { Element as El, Project } from "../content";
-import MoleculeView from "./MoleculeView";
+import MoleculeCanvas from "./MoleculeCanvas";
 
 function Formula({ project, elements }: { project: Project; elements: El[] }) {
   return (
@@ -25,11 +25,10 @@ function ElementChips({ project, elements, label }: { project: Project; elements
     <div className="chips">
       <p className="chips__label">{label}</p>
       <ul>
-        {MOLECULES[project.id].atoms.map((a) => {
-          const i = elements.findIndex((e) => e.sym === a.sym);
-          const el = elements[i];
+        {MOLECULES[project.id].atoms.map((a, k) => {
+          const el = elements.find((e) => e.sym === a.sym);
           return (
-            <li key={a.sym} className={`chip g-${el?.group ?? "lang"}`}>
+            <li key={a.sym} className={`chip g-${el?.group ?? "lang"}`} style={{ ["--i" as string]: k }}>
               <span className="chip__sym">{a.sym}</span>
               <span className="chip__name">{el?.name}</span>
             </li>
@@ -48,7 +47,7 @@ function MobileCompound({ project, index, total }: { project: Project; index: nu
   return (
     <article className="step step--mobile is-active">
       <div className="step__stage" ref={ref}>
-        <MoleculeView id={project.id} molecule={MOLECULES[project.id]} elements={elements} play={inView} compact />
+        <MoleculeCanvas id={project.id} molecule={MOLECULES[project.id]} elements={elements} play={inView} compact />
       </div>
       <p className="step__label">
         {p.compound} {index + 1} {p.of} {total}
@@ -117,9 +116,9 @@ export default function Projects() {
                 </div>
               </div>
               <div className="lab__flask">
-                <MoleculeView id={cur.id} molecule={MOLECULES[cur.id]} elements={elements} play={stageIn} />
-                <p className={`lab__hint ${active === total - 1 ? "is-done" : ""}`} aria-hidden="true">
-                  {p.scrollHint}
+                <MoleculeCanvas id={cur.id} molecule={MOLECULES[cur.id]} elements={elements} play={stageIn} />
+                <p className={`lab__hint ${active === total - 1 ? "is-last" : ""}`} aria-hidden="true">
+                  {active < total - 1 ? `${p.dragHint} ${p.scrollHint}` : p.dragHint}
                 </p>
               </div>
               <div className="lab__bottom">
