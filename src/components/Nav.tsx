@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../i18n";
 import LangToggle from "./LangToggle";
 
@@ -8,6 +8,28 @@ export default function Nav() {
   const { t, lang } = useLang();
   const [onDark, setOnDark] = useState(true);
   const [open, setOpen] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      barRef.current?.style.setProperty("transform", `scaleX(${p.toFixed(4)})`);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     const darkSections = () => Array.from(document.querySelectorAll<HTMLElement>("[data-surface='dark']"));
@@ -37,9 +59,9 @@ export default function Nav() {
 
   const links = [
     ["#about", t.nav.about],
-    ["#experience", t.nav.experience],
-    ["#projects", t.nav.projects],
     ["#stack", t.nav.stack],
+    ["#projects", t.nav.projects],
+    ["#experience", t.nav.experience],
     ["#contact", t.nav.contact],
   ] as const;
 
@@ -71,6 +93,8 @@ export default function Nav() {
           </button>
         </div>
       </div>
+
+      <div className="nav__progress" ref={barRef} aria-hidden="true" />
 
       <div id="mobile-menu" className="nav__sheet" hidden={!open}>
         {links.map(([href, label]) => (

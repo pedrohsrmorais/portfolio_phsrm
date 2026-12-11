@@ -1,10 +1,38 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../i18n";
 
 export default function Experience() {
   const { t } = useLang();
   const x = t.experience;
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = list.getBoundingClientRect();
+      const probe = window.innerHeight * 0.55;
+      const p = Math.min(1, Math.max(0, (probe - r.top) / r.height));
+      list.style.setProperty("--p", p.toFixed(4));
+      list.querySelectorAll<HTMLElement>(".role").forEach((li) => {
+        li.classList.toggle("is-passed", li.getBoundingClientRect().top + 36 < probe);
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const toggle = (i: number) =>
     setOpen((prev) => {
@@ -22,7 +50,8 @@ export default function Experience() {
           <p className="section__intro">{x.intro}</p>
         </header>
 
-        <ol className="roles">
+        <ol className="roles" ref={listRef}>
+          <li className="roles__rail" aria-hidden="true" />
           {x.roles.map((r, i) => {
             const isOpen = open.has(i);
             const id = `role-${i}`;

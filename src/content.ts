@@ -60,7 +60,7 @@ type Content = {
     education: { degree: string; school: string }[];
   };
   experience: { heading: string; intro: string; present: string; showMore: string; showLess: string; techLabel: string; roles: Role[] };
-  projects: { heading: string; intro: string; figure: string; projects: Project[] };
+  projects: { heading: string; intro: string; compound: string; of: string; elementsLabel: string; scrollHint: string; projects: Project[] };
   stack: {
     heading: string;
     intro: string;
@@ -269,9 +269,12 @@ const en: Content = {
     ],
   },
   projects: {
-    heading: "Selected projects",
-    intro: "Products, research and tools, from client platforms to lab software.",
-    figure: "Fig.",
+    heading: "Compounds I've synthesized",
+    intro: "Each project is a compound made from elements of the table above. Scroll and watch each one form.",
+    compound: "Compound",
+    of: "of",
+    elementsLabel: "Elements",
+    scrollHint: "Keep scrolling to run the next reaction",
     projects: [
       {
         id: "crm",
@@ -325,7 +328,7 @@ const en: Content = {
   },
   stack: {
     heading: "The periodic table of my stack",
-    intro: "Every tool I've used in production, research or a shipped project, grouped like elements.",
+    intro: "Every tool I've used in production, research or a shipped project, grouped like elements. The projects further down are built from them.",
     groups: {
       lang: "Languages",
       front: "Frontend & mobile",
@@ -493,9 +496,12 @@ const pt: Content = {
     ],
   },
   projects: {
-    heading: "Projetos selecionados",
-    intro: "Produtos, pesquisa e ferramentas, de plataformas para clientes a software de laboratório.",
-    figure: "Fig.",
+    heading: "Compostos que sintetizei",
+    intro: "Cada projeto é um composto feito com elementos da tabela acima. Role a página e veja cada um se formar.",
+    compound: "Composto",
+    of: "de",
+    elementsLabel: "Elementos",
+    scrollHint: "Continue rolando para a próxima reação",
     projects: [
       {
         id: "crm",
@@ -549,7 +555,7 @@ const pt: Content = {
   },
   stack: {
     heading: "A tabela periódica da minha stack",
-    intro: "Toda ferramenta que usei em produção, em pesquisa ou num projeto entregue, agrupada como elementos.",
+    intro: "Toda ferramenta que usei em produção, em pesquisa ou num projeto entregue, agrupada como elementos. Os projetos mais abaixo são feitos com elas.",
     groups: {
       lang: "Linguagens",
       front: "Frontend e mobile",

@@ -10,7 +10,7 @@ Site pessoal em React + TypeScript + Vite, servido por Express (`server.js`) e p
 | Contatos (e-mail, WhatsApp, LinkedIn, GitHub) | `src/content.ts`, objeto `contact` |
 | Visual (cores, tipografia, layout) | `src/styles.css` |
 | Espectro animado do topo (picos e rótulos) | `src/components/Spectrum.tsx`, array `PEAKS` |
-| Figuras dos projetos | `src/components/Figures.tsx` |
+| Moléculas dos projetos (átomos, ligações e posições) | `src/molecules.ts` |
 | Currículos em PDF para download | `public/cv/` |
 
 O idioma padrão é inglês. A bandeira no menu troca na hora e a escolha fica salva. Links com `?lang=pt` abrem direto em português.
